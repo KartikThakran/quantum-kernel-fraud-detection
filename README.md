@@ -1,5 +1,7 @@
 # Q-FraudX · Quantum Kernel Learning for Financial Fraud Detection
 
+[Explore the live benchmark](https://kartikthakran.github.io/quantum-kernel-fraud-detection/) · [GitHub Actions](https://github.com/KartikThakran/quantum-kernel-fraud-detection/actions/workflows/ci.yml)
+
 What happens when the similarity function in an SVM comes from a quantum circuit? Q-FraudX compares a simulated four-qubit fidelity kernel against logistic regression, Random Forest and RBF-SVM on anonymized credit card transactions.
 
 **The classical models ranked fraud better in this experiment.** On the same 8,192 later transactions, the RBF-SVM caught 6 of 14 frauds with no false alarms. The simulated quantum SVM caught 1 and raised 352 false alarms. Both thresholds were frozen on a separate validation block. The small number of positives limits how far these results generalize.

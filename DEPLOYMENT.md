@@ -1,6 +1,6 @@
 # Deployment guide
 
-The local service pair is verified. No hosted URL is recorded. The optional hosted demo uses synthetic data only. Publishing requires a GitHub remote and authenticated access to the hosting accounts.
+The [interactive benchmark](https://kartikthakran.github.io/quantum-kernel-fraud-detection/) is live on GitHub Pages. It serves aggregate ULB results from the main branch’s docs directory. The page supports cohort and metric comparisons. It does not run inference. The separate FastAPI and Streamlit services work locally and require hosting account sign-in to deploy the synthetic demo.
 
 ## Local rehearsal
 
@@ -16,7 +16,7 @@ QFRAUDX_PUBLIC_DEMO=1 QFRAUDX_MODELS_DIR=artifacts/demo/models QFRAUDX_DB_PATH=a
 
 ## FastAPI on Render
 
-After GitHub publication, connect the repository in Render and select **New → Blueprint**. Review [render.yaml](render.yaml) before applying. The build installs the package and trains a small seeded synthetic run. The server uses one worker and the host-provided port as documented in [Render’s FastAPI guide](https://render.com/docs/deploy-fastapi). The blueprint [pins Python](https://render.com/docs/python-version) to 3.12.16. Check resource availability and any pricing shown before provisioning. A Linux x86-64 wheel-resolution check passed locally. Peak hosted memory and startup time are unverified.
+Open the [Render blueprint](https://dashboard.render.com/blueprint/new?repo=https://github.com/KartikThakran/quantum-kernel-fraud-detection) and connect the repository. Review [render.yaml](render.yaml) before applying. The build installs the package and trains a small seeded synthetic run. The server uses one worker and the host-provided port as documented in [Render’s FastAPI guide](https://render.com/docs/deploy-fastapi). The blueprint [pins Python](https://render.com/docs/python-version) to 3.12.16. Check resource availability and any pricing shown before provisioning. A Linux x86-64 wheel-resolution check passed locally. Peak hosted memory and startup time are unverified.
 
 [Free service constraints](https://render.com/docs/free) include idle spin-down and an ephemeral filesystem. SQLite changes can be lost. Treat this service as disposable. Keep QFRAUDX_PUBLIC_DEMO=1, which rejects real data bundles and disables prediction logs. Never upload local artifacts or data. For restricted or durable use, add access controls, rate limiting and persistent storage before accepting traffic. The demo is unsuitable for financial decisions.
 
