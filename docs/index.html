@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q-FraudX · Fraud detection benchmark</title>
+<meta name="description" content="Explore ULB fraud detection results from a four-qubit simulated fidelity kernel and three classical baselines.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b121c;color:#ebf1fa;font:16px/1.55 system-ui,sans-serif;--mint:#61e5c6;--dim:#a4b6cb;--line:#293645}
+main{max-width:1150px;padding:0 5%;margin:auto}
+nav,header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+nav,footer{padding:1.4rem 0;font-size:.9rem;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line)}
+b{font-size:1.25rem;letter-spacing:-.04em}
+nav b:before{content:"◈";color:var(--mint);margin-right:.5rem}
+a{color:var(--mint);text-underline-offset:.24em}
+header{padding:3rem 0;gap:6%}
+h1{font-size:clamp(2.15rem,5vw,4rem);letter-spacing:-.055em;line-height:1.06;margin:.6rem 0 1.25rem}
+h2{letter-spacing:-.035em;font-size:1.4rem;margin:0}
+small{font:600 .73rem monospace;color:var(--mint);letter-spacing:.1em;text-transform:uppercase}
+p,footer,figcaption{color:var(--dim);margin:.6rem 0}
+figure{margin:0;flex:0 0 24%;text-align:center}
+figcaption{font-size:.8rem}
+#kernel{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;transform:rotate(-4deg);margin:0 6% 1rem}
+i{aspect-ratio:1;border-radius:20%}
+section{background:#111e2c;padding:clamp(1rem,3vw,2rem);border:1px solid var(--line);border-radius:16px}
+.line{flex-wrap:wrap}
+select{padding:.6rem .8rem;background:#192b3e;color:inherit;border:1px solid #496077;border-radius:8px;font:inherit;max-width:100%}
+#summary,#hint{font-size:.9rem}
+#rows{margin:1.6rem 0}
+.row{display:grid;grid-template-columns:12rem 1fr 4.6rem;align-items:center;gap:1rem;margin:1.1rem 0;font-size:.94rem}
+.track{background:#223345;border-radius:4px}
+.bar{background:var(--mint);height:1rem;border-radius:4px}
+output{text-align:right;font-variant-numeric:tabular-nums}
+aside{border-left:3px solid #ac9bff;padding:.2rem 1rem;margin-top:1.4rem}
+footer{font-size:.8rem}
+@media(max-width:700px){figure{display:none}header{padding:2rem 0}.row{grid-template-columns:1fr auto;gap:.4rem}.track{grid-row:2;grid-column:1/-1}}
+</style>
+</head>
+<body><main>
+<nav><b>Q-FraudX</b><a href="https://github.com/KartikThakran/quantum-kernel-fraud-detection">Source code ↗</a></nav>
+<header><div><small>ULB card transactions · Research study</small>
+<h1>Can a quantum kernel spot fraud?</h1>
+<p>Three classical models ranked fraud better than a simulated four-qubit SVM on the same transactions. Explore how the result changes with the metric.</p></div>
+<figure><div id="kernel" aria-hidden="true"></div><figcaption>Training state fidelity · 12 × 12</figcaption></figure></header>
+<section>
+<div class="line"><h2>Test results</h2>
+<select aria-label="Cohort" id="cohort"><option value="subset_4f">4 features · matched</option><option value="full">29 features · classical</option></select>
+<select aria-label="Metric" id="metric"><option value="pr_auc">Average precision</option><option value="recall">Recall</option><option value="precision">Precision</option><option value="f1">F1 score</option><option value="roc_auc">ROC-AUC</option><option value="fp">False alarms</option><option value="fn">Missed frauds</option></select></div>
+<div aria-live="polite"><p id="summary">Loading the verified experiment…</p><div id="rows"></div>
+<p id="hint"></p><aside id="note"></aside></div>
+</section>
+<footer><span>CPU simulation · One chronological split · <a href="https://github.com/KartikThakran/quantum-kernel-fraud-detection/blob/main/RESEARCH_METHODOLOGY.md">Methodology</a></span><a href="results/ulb-v3.json">Aggregate results ↓</a></footer>
+<footer>Data from ULB and Worldline · <a href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud">Credit Card Fraud Detection</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · <a href="https://opendatacommons.org/licenses/dbcl/1-0/">DbCL</a></footer>
+</main><script src="study.js"></script></body></html>

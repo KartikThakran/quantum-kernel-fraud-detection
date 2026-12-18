@@ -16,4 +16,4 @@ Prioritize **Machine Learning**, **Python**, **Quantum Computing**, **scikit-lea
 
 Lead with [the overview](LINKEDIN_ASSETS/overview.png), then [the comparison](LINKEDIN_ASSETS/comparison.png), [the quantum lab](LINKEDIN_ASSETS/quantum.png) and [the forest explanation](LINKEDIN_ASSETS/shap.png). These are local dashboard captures from the ULB run. Credit ULB and Worldline when sharing.
 
-Review the post and project description before publishing. Add the repository URL only after verifying that it opens publicly. The available LinkedIn integration supports people search only.
+Review the post and project description before publishing. The repository URL has been checked. The available LinkedIn integration supports people search only.

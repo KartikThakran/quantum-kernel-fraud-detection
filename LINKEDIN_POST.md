@@ -15,3 +15,6 @@ I built the comparison in Python with scikit-learn and Qiskit, used SHAP to exam
 This was a small CPU simulation with one time split. My next step would be to repeat the study across time windows and test how sensitive the kernel is to the choice of encoding.
 
 #MachineLearning #QuantumComputing #FraudDetection #DataScience
+
+Project code and experimental results
+https://github.com/KartikThakran/quantum-kernel-fraud-detection

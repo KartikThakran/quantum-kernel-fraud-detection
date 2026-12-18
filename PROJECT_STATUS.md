@@ -45,3 +45,7 @@ Committed the implementation on main as `d9003c3`. The worktree was clean and no
 The dashboard and API started at http://127.0.0.1:8501 and http://127.0.0.1:8000. Both returned healthy responses, and the API loaded the ULB models. Local test, deployment rehearsal and verification logs are retained under ignored artifacts/verification. The original .venv and pre-continuation model bundles remain on disk.
 
 **Next task is GitHub authentication and publication.** The GitHub browser session also required sign-in. Follow the CLI step in checkpoint 06, then recheck the repository before publishing to avoid duplicates. No push, release, hosted deployment or LinkedIn post has been made. The deployment depends on a published repository and the owner's hosting sign-ins. See DEPLOYMENT.md. Use `git log -1 --oneline` for the latest documentation checkpoint.
+
+## 08 · GitHub publication
+
+Published main to [KartikThakran/quantum-kernel-fraud-detection](https://github.com/KartikThakran/quantum-kernel-fraud-detection) through GitHub CLI and a normal upstream push. Verified visibility, matching local and remote tree for 898f66e, rendered README and two full SHA pins with no unresolved references. Added the verified link to the local LinkedIn drafts. No LinkedIn submission. Next, verify hosted tests and deploy the aggregate study from docs with GitHub Pages.
