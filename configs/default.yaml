@@ -1,0 +1,63 @@
+# Q-FraudX Default Configuration
+# All random seeds and experimental bounds are centrally controlled for reproducibility.
+
+project:
+  name: "Q-FraudX"
+  random_seed: 42
+
+data:
+  raw_csv_path: "data/raw/creditcard.csv"
+  target_column: "Class"
+  drop_columns:
+    - "Time"
+  test_size: 0.2
+  validation_size: 0.2
+  max_train: 8000  # keep positives, limit majority training cost
+  # Synthetic fallback settings (clearly labeled synthetic; never presented as real-world results)
+  synthetic:
+    n_samples: 2000
+    n_features: 29
+    fraud_ratio: 0.03
+    class_sep: 1.2
+
+preprocessing:
+  imputation_strategy: "median"
+  n_selected_features: 4       # Matches n_qubits=4 for fair comparison
+  feature_selection_method: "pca"  # "pca" or "select_k_best"
+  angle_scale_range: [-3.141592653589793, 3.141592653589793]  # [-pi, pi]
+
+quantum_subset:
+  n_train: 160
+  max_evaluation: 8192  # label-blind cap per validation/test block
+  n_test: 80  # historical feasibility diagnostic only
+  # Training minimum. Test minimum applies only to the historical diagnostic.
+  # Note: For extreme real-world imbalance (~0.17%), enforcing minimum fraud counts shifts base rate
+  # and is strictly a small feasibility benchmark, not proof of real-world superiority.
+  min_train_fraud: 16
+  min_test_fraud: 8
+
+quantum_model:
+  n_qubits: 4
+  feature_map: "zz_feature_map"
+  reps: 2
+  entanglement: "linear"
+  simulation_mode: "statevector"  # Default exact statevector; shot-based is optional future work
+  svm_c: 1.0
+
+classical_models:
+  logistic_regression:
+    c: 1.0
+    max_iter: 1000
+  rbf_svm:
+    c: 1.0
+    gamma: "scale"
+  random_forest:
+    n_estimators: 200
+    max_depth: 8
+
+storage:
+  sqlite_path: "artifacts/qfraudx.db"
+
+api:
+  host: "127.0.0.1"
+  port: 8000

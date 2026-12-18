@@ -1,0 +1,45 @@
+# Python / Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.p12
+*.db-*
+*.joblib
+*.pkl
+*.csv
+*.zip
+.ruff_cache/
+*.log
+build/
+dist/
+
+# Local Data & Artifacts (never commit raw financial datasets or local DBs)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+artifacts/
+*.db
+*.sqlite
+*.sqlite3
+
+# macOS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp

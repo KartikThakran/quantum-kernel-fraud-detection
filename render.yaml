@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: qfraudx-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      python -m pip install -r requirements.txt &&
+      python -m pip install . --no-deps &&
+      python -m qfraudx.pipelines.run_quantum_benchmark --synthetic
+    startCommand: uvicorn qfraudx.api.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: QFRAUDX_PUBLIC_DEMO
+        value: "1"
